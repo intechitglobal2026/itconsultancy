@@ -1,0 +1,778 @@
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Shatrugan Gowda Tech Consulting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: technical editorial. Hero with network diagram, icon service grid, about, contact band. */
+:root {
+  --bg: #f3f5f7;
+  --bg-2: #e9edf2;
+  --fg: #0c1420;
+  --muted: #56606e;
+  --line: #d5dbe3;
+  --card: #ffffff;
+  --accent: #d9480f;
+  --accent-soft: rgba(217, 72, 15, .10);
+  --accent-fg: #ffffff;
+  --grid: rgba(12, 20, 32, .05);
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f16;
+    --bg-2: #0f1620;
+    --fg: #e7edf4;
+    --muted: #8b97a7;
+    --line: #1e2a38;
+    --card: #111a25;
+    --accent: #ff8a4c;
+    --accent-soft: rgba(255, 138, 76, .12);
+    --accent-fg: #0a0f16;
+    --grid: rgba(231, 237, 244, .04);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f16;
+  --bg-2: #0f1620;
+  --fg: #e7edf4;
+  --muted: #8b97a7;
+  --line: #1e2a38;
+  --card: #111a25;
+  --accent: #ff8a4c;
+  --accent-soft: rgba(255, 138, 76, .12);
+  --accent-fg: #0a0f16;
+  --grid: rgba(231, 237, 244, .04);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  position: relative;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+/* Tech background: circuit traces + fine grid, fixed behind content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%230c1420' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M10 20H50V60H90'/%3E%3Cpath d='M130 10V50H100V90'/%3E%3Cpath d='M20 120H60V140H140'/%3E%3Cpath d='M110 110H150'/%3E%3Cpath d='M0 80H30V100'/%3E%3C/g%3E%3Cg fill='%230c1420' fill-opacity='.16'%3E%3Ccircle cx='50' cy='60' r='2.5'/%3E%3Ccircle cx='90' cy='60' r='2.5'/%3E%3Ccircle cx='100' cy='90' r='2.5'/%3E%3Ccircle cx='60' cy='140' r='2.5'/%3E%3Ccircle cx='140' cy='140' r='2.5'/%3E%3Ccircle cx='10' cy='20' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px, 48px 48px, 160px 160px;
+  animation: drift 40s linear infinite;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ff8a4c' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M10 20H50V60H90'/%3E%3Cpath d='M130 10V50H100V90'/%3E%3Cpath d='M20 120H60V140H140'/%3E%3Cpath d='M110 110H150'/%3E%3Cpath d='M0 80H30V100'/%3E%3C/g%3E%3Cg fill='%23ff8a4c' fill-opacity='.28'%3E%3Ccircle cx='50' cy='60' r='2.5'/%3E%3Ccircle cx='90' cy='60' r='2.5'/%3E%3Ccircle cx='100' cy='90' r='2.5'/%3E%3Ccircle cx='60' cy='140' r='2.5'/%3E%3Ccircle cx='140' cy='140' r='2.5'/%3E%3Ccircle cx='10' cy='20' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"] body::before {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ff8a4c' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M10 20H50V60H90'/%3E%3Cpath d='M130 10V50H100V90'/%3E%3Cpath d='M20 120H60V140H140'/%3E%3Cpath d='M110 110H150'/%3E%3Cpath d='M0 80H30V100'/%3E%3C/g%3E%3Cg fill='%23ff8a4c' fill-opacity='.28'%3E%3Ccircle cx='50' cy='60' r='2.5'/%3E%3Ccircle cx='90' cy='60' r='2.5'/%3E%3Ccircle cx='100' cy='90' r='2.5'/%3E%3Ccircle cx='60' cy='140' r='2.5'/%3E%3Ccircle cx='140' cy='140' r='2.5'/%3E%3Ccircle cx='10' cy='20' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+@keyframes drift { to { background-position: 48px 48px, 48px 48px, 160px 160px; } }
+.wrap { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.accent { color: var(--accent); }
+
+/* Header */
+header.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-block: 18px; border-bottom: 1px solid var(--line);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 16px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; }
+.brand-mark svg { width: 16px; height: 16px; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { padding-block: 56px 40px; display: grid; gap: 36px; align-items: center; }
+@media (min-width: 880px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 48px; } }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent-soft); animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+.hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; margin-top: 18px; }
+.hero .lede { font-size: 17px; color: var(--muted); max-width: 52ch; margin-top: 18px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg);
+  padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.diagram { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 18px; position: relative; overflow: hidden; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram .cap { display: flex; justify-content: space-between; margin-top: 10px; }
+.flow { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -20; } }
+.node-pulse { animation: nodeIn .6s ease-out both; transform-origin: center; transform-box: fill-box; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+.stats div { padding: 18px; border-left: 1px solid var(--line); }
+.stats div:first-child { border-left: 0; }
+.stats strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 18px; margin-top: 4px; }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stats div { border-left: 0; border-top: 1px solid var(--line); } .stats div:first-child { border-top: 0; } }
+
+/* Sections */
+section.block { padding-block: 56px 20px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.section-head h2 { font-size: clamp(26px, 4vw, 34px); }
+.section-head p { color: var(--muted); max-width: 46ch; }
+
+/* Services */
+.services { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+  display: grid; gap: 10px; align-content: start; min-width: 0; transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.icon { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.icon svg { width: 22px; height: 22px; }
+.card h3 { font-size: 18px; margin-top: 6px; }
+.card p { color: var(--muted); font-size: 14px; }
+.card ul { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.card li::before { content: "› "; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+.edit-field { width: 100%; background: var(--bg); border: 1px dashed var(--accent); border-radius: 6px; padding: 7px 9px; }
+textarea.edit-field { min-height: 72px; resize: vertical; }
+
+/* About */
+.about { display: grid; gap: 22px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .about { grid-template-columns: 1.15fr .85fr; gap: 40px; } }
+.about .lead { font-size: 18px; line-height: 1.55; }
+.facts { display: grid; gap: 12px; align-content: start; }
+.fact { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 14px 16px; display: grid; gap: 2px; }
+.fact strong { font-family: "Space Grotesk", sans-serif; font-size: 16px; }
+.fact span { color: var(--muted); font-size: 14px; }
+
+/* Contact */
+.contact-band {
+  display: grid; gap: 22px; padding: 28px; border-radius: 14px;
+  background: var(--fg); color: var(--bg);
+}
+.contact-band .mono { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+@media (min-width: 760px) { .contact-band { grid-template-columns: 1fr auto; align-items: center; padding: 34px; } }
+.contact-band h3 { font-size: 24px; }
+.contact-row { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: center; padding-block: 10px; border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.contact-row .val { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+.copy {
+  border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); background: transparent; color: inherit;
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+}
+.contact-band .btn { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+.edit-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+.note { font-size: 13px; color: var(--muted); }
+.ok { color: var(--accent); font-size: 14px; font-weight: 600; }
+.err { color: #d9480f; font-size: 13px; }
+footer { padding-block: 32px; margin-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* Modal */
+.scrim { position: fixed; inset: 0; background: rgba(4, 8, 14, .6); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.scrim[hidden] { display: none !important; }
+.modal {
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 14px;
+  width: 100%; max-width: 500px; max-height: calc(100vh - 32px); overflow: auto; padding: 24px; display: grid; gap: 14px; min-width: 0;
+}
+.modal h3 { font-size: 21px; }
+.modal label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.modal input, .modal textarea, .modal select {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 10px 11px; width: 100%;
+}
+.modal textarea { min-height: 110px; resize: vertical; }
+.modal .row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); counter-reset: none; }
+.step { border-top: 2px solid var(--line); padding-top: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.step:first-child { border-top-color: var(--accent); }
+.step h3 { font-size: 17px; }
+.step p { color: var(--muted); font-size: 14px; }
+
+/* Plans */
+.plans { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.plan h3 { font-size: 20px; }
+.plan p { color: var(--muted); font-size: 14px; }
+.plan .btn { justify-self: start; }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.qa { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.qa summary { cursor: pointer; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 16px; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; float: right; color: var(--accent); }
+.qa[open] summary::after { content: "–"; }
+.qa p { color: var(--muted); margin-top: 10px; font-size: 14px; }
+
+/* Problems */
+.pains { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pain { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--accent); min-width: 0; }
+.pain h3 { font-size: 18px; }
+.pain p { color: var(--muted); font-size: 14px; }
+.pain-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; justify-self: start; }
+
+/* Readiness quiz */
+.quiz { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .quiz { grid-template-columns: 1.4fr .8fr; align-items: start; } }
+.quiz-q { display: grid; gap: 14px; }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0; min-width: 0; }
+.q legend { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 16px; padding: 0 6px; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.opt { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.quiz-result { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 10px; position: sticky; top: 90px; align-content: start; }
+.quiz-result h3 { font-size: 22px; }
+.quiz-result p { color: var(--muted); font-size: 14px; }
+.quiz-result .btn { justify-self: start; }
+
+/* Sticky mobile CTA */
+.sticky-cta { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 84px; }
+  .sticky-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--card) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(8px);
+  }
+}
+
+/* Auto-scrolling rows (all card sections) */
+.rail { overflow-x: auto; scrollbar-width: none; padding-block: 6px 10px; margin-inline: -16px; padding-inline: 16px; }
+.rail::-webkit-scrollbar { display: none; }
+.rail-track, .rail-dup { display: flex; gap: 14px; width: max-content; }
+.rail-dup { padding-left: 14px; }
+.rail .card, .rail .plan, .rail .pain, .rail .step { width: min(300px, 80vw); flex-shrink: 0; white-space: normal; }
+.rail .step { width: min(260px, 74vw); }
+.rail:focus-within { outline: none; }
+.rail .card:focus-within, .rail .plan:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Auto-scrolling services strip */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--card); margin-top: 8px; }
+.marquee .track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.marquee .set { display: flex; gap: 12px; padding: 16px 6px; flex-shrink: 0; }
+.pill { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-family: "Space Grotesk", sans-serif; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Entrance: resting state is visible; animation only adds motion */
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.rise.d2 { animation-delay: .12s; }
+.rise.d3 { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes nodeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function () {
+  const e = React.createElement;
+  const { useState, useEffect, useRef } = React;
+
+  const PHONE = "+968-94296079";
+  const EMAIL = "gowdashatrughan@gmail.com";
+
+  // Inline stroke icons (no external assets)
+  const ICONS = {
+    hardware: "M4 6h16v9H4zM9 19h6M12 15v4",
+    network: "M12 4v5M6 19v-4h12v4M12 9 6 15M12 9l6 6",
+    cloud: "M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.8 3.8 0 0 1 17.5 18z",
+    support: "M4 12a8 8 0 0 1 16 0M4 12v4h3v-4M20 12v4h-3v-4M12 20h4",
+    backup: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+    cctv: "M4 9h10l4-2v8l-4-2H4zM8 13v4h3",
+    shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z M9 12l2 2 4-4"
+  };
+  const ICON_ORDER = ["hardware", "network", "cloud", "support", "backup", "cctv", "shield"];
+  const Icon = ({ name }) => e("span", { className: "icon", "aria-hidden": "true" },
+    e("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" },
+      e("path", { d: ICONS[name] || ICONS.hardware })));
+
+  const DEFAULT_SITE = {
+    name: "Shatrugan Gowda",
+    title: "Tech Consultant",
+    tagline: "Hardware, networking, cloud and cyber security advice from one consultant. Clear recommendations, written scope, no vendor pressure.",
+    location: "Muscat, Oman",
+    services: [
+      { code: "HW", title: "Hardware consulting", body: "Selection, sizing and lifecycle planning for servers, workstations, storage and peripherals.", points: ["Spec and vendor comparison", "Upgrade vs replace decisions", "Asset tracking and inventory"] },
+      { code: "NET", title: "Networking", body: "LAN and Wi-Fi design, segmentation and troubleshooting for offices and multi-site setups.", points: ["Topology and cabling plans", "Firewall and VLAN setup", "Performance audits"] },
+      { code: "CLD", title: "Cloud & infrastructure", body: "Practical guidance on moving workloads, backups and email to cloud or hybrid environments.", points: ["Cloud fit assessment", "Migration planning", "Cost review"] },
+      { code: "AMC", title: "AMC & support", body: "Annual maintenance contracts with scheduled checks, priority response and vendor coordination.", points: ["Preventive maintenance", "Vendor escalation", "Monthly health report"] },
+      { code: "DR", title: "Data recovery & backup", body: "Backup policy design, restore testing and recovery for failed drives and damaged systems.", points: ["3-2-1 backup design", "Restore drills", "Drive and RAID recovery"] },
+      { code: "CCTV", title: "CCTV & physical security", body: "Camera and access-control design, installation oversight and remote viewing setup.", points: ["Camera layout", "Recording and retention", "Remote access setup"] },
+      { code: "SEC", title: "Cyber security", body: "Security assessments, hardening and staff guidance to reduce breach risk.", points: ["Vulnerability review", "Endpoint and email hardening", "Incident response plan"] }
+    ],
+    about: "Hands-on IT consultant covering hardware, networking, infrastructure and security for small and mid-size businesses. I explain options in plain terms, document every decision, and keep you in control of the budget.",
+    facts: [
+      { k: "Based in", v: "Muscat, Oman" },
+      { k: "Scope", v: "Hardware to cyber security" },
+      { k: "Working style", v: "Written scope, written recommendations" }
+    ],
+    process: [
+      { t: "Discovery call", b: "Short call to understand your setup, problems and budget." },
+      { t: "Assessment", b: "On-site or remote review. You get written findings, not a sales pitch." },
+      { t: "Plan & quote", b: "Scope, timeline and cost in writing. Nothing starts until you approve." },
+      { t: "Implement & hand over", b: "Work is documented, tested and handed over with a support option." }
+    ],
+    plans: [
+      { t: "Essential", b: "Business-hours remote support, monthly health check, vendor coordination.", p: "Quote on request" },
+      { t: "Pro", b: "Extended hours, priority response, scheduled on-site visits, quarterly review.", p: "Quote on request" },
+      { t: "Enterprise", b: "Custom response times, critical-incident cover, security reviews, tailored SLA.", p: "Quote on request" }
+    ],
+    faq: [
+      { q: "Do you work remotely?", a: "Yes for diagnostics, configuration and most support. On-site visits are arranged when needed." },
+      { q: "Where do you work?", a: "Based in Muscat, Oman. Remote support is available for clients elsewhere." },
+      { q: "How is pricing set?", a: "You receive a written quote with scope and timeline before any work starts." },
+      { q: "Do you sell hardware?", a: "I advise on what to buy and can source it. The choice and purchase stay with you." }
+    ]
+  };
+
+  function NetworkDiagram() {
+    const nodes = [
+      { x: 200, y: 110, l: "Core", big: true },
+      { x: 90, y: 60, l: "Servers" }, { x: 310, y: 60, l: "Cloud" },
+      { x: 60, y: 185, l: "Staff" }, { x: 200, y: 215, l: "Firewall" }, { x: 340, y: 185, l: "CCTV" }
+    ];
+    const links = [[0, 1], [0, 2], [0, 4], [4, 3], [4, 5], [1, 3], [2, 5]];
+    return e("div", { className: "diagram", "aria-label": "Network diagram" },
+      e("svg", { viewBox: "0 0 400 260" },
+        links.map(([a, b], i) => e("line", { key: i, x1: nodes[a].x, y1: nodes[a].y, x2: nodes[b].x, y2: nodes[b].y, className: "flow", stroke: "var(--line)", strokeWidth: 1.5 })),
+        nodes.map((n, i) => e("g", { key: i, className: "node-pulse", style: { animationDelay: (i * 0.08) + "s" } },
+          e("circle", { cx: n.x, cy: n.y, r: n.big ? 26 : 18, fill: n.big ? "var(--accent)" : "var(--card)", stroke: n.big ? "var(--accent)" : "var(--fg)", strokeWidth: 1.4 }),
+          e("text", { x: n.x, y: n.y + (n.big ? 4 : 4), textAnchor: "middle", fontSize: n.big ? 12 : 10, fontWeight: 600, fill: n.big ? "var(--accent-fg)" : "var(--fg)", fontFamily: "JetBrains Mono, monospace" }, n.big ? "CORE" : ""),
+          e("text", { x: n.x, y: n.y + (n.big ? 44 : 32), textAnchor: "middle", fontSize: 11, fill: "var(--muted)", fontFamily: "JetBrains Mono, monospace" }, n.l)
+        ))
+      ),
+      e("div", { className: "cap mono" }, e("span", null, "Live topology"), e("span", null, "Design · Secure · Support"))
+    );
+  }
+
+  // Auto-scrolling row. Pauses on hover, touch or focus; off for reduced motion; loop off while editing.
+  function Rail({ children, label, loop }) {
+    const ref = useRef(null);
+    const paused = useRef(false);
+    useEffect(() => {
+      const el = ref.current;
+      if (!el) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let raf;
+      let last = performance.now();
+      let pos = el.scrollLeft;
+      const step = (t) => {
+        const dt = t - last;
+        last = t;
+        if (paused.current) {
+          pos = el.scrollLeft;
+        } else {
+          pos += dt * 0.03;
+          const half = el.scrollWidth / 2;
+          const max = el.scrollWidth - el.clientWidth;
+          if (loop && pos >= half) pos -= half;
+          if (!loop && pos >= max) pos = 0;
+          el.scrollLeft = pos;
+        }
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(raf);
+    }, [loop]);
+    const pause = () => { paused.current = true; };
+    const resume = () => { paused.current = false; };
+    return e("div", {
+      className: "rail", ref, role: "region", "aria-label": label,
+      onMouseEnter: pause, onMouseLeave: resume,
+      onTouchStart: pause, onTouchEnd: resume,
+      onFocus: pause, onBlur: resume
+    },
+      e("div", { className: "rail-track" },
+        children,
+        loop ? e("div", { className: "rail-dup", "aria-hidden": "true" }, children) : null));
+  }
+
+  // Readiness check: 5 questions, score 0 (worst) to 2 (best). Weakest answer drives the recommendation.
+  const READINESS = [
+    { q: "Do you have an IT support contract?", opts: ["No", "Ad hoc only", "Yes, scheduled"], svc: "AMC & support" },
+    { q: "When did you last test a backup restore?", opts: ["Never or not sure", "Over a year ago", "In the last year"], svc: "Data recovery & backup" },
+    { q: "Do staff use two-step login on email and banking?", opts: ["No", "Some staff", "Everyone"], svc: "Cyber security" },
+    { q: "How often do internet or Wi-Fi problems stop work?", opts: ["Weekly", "Monthly", "Rarely"], svc: "Networking" },
+    { q: "How is your site monitored?", opts: ["No cameras", "Cameras, no remote view", "Managed cameras with remote view"], svc: "CCTV & physical security" }
+  ];
+
+  function Readiness({ onPick }) {
+    const [answers, setAnswers] = useState(READINESS.map(() => null));
+    const done = answers.every(a => a !== null);
+    let result = null;
+    if (done) {
+      const total = answers.reduce((s, a) => s + a, 0);
+      const weakIdx = answers.indexOf(Math.min(...answers));
+      const level = total <= 4 ? "High risk" : total <= 7 ? "Some gaps" : "Solid base";
+      const lines = READINESS.map((item, qi) => "- " + item.q + " " + item.opts[answers[qi]]);
+      result = {
+        level, total, svc: READINESS[weakIdx].svc,
+        text: "IT readiness check: " + level + " (" + total + "/10). Biggest gap: " + READINESS[weakIdx].svc + ".\n\n" + lines.join("\n")
+      };
+    }
+    return e("div", { className: "quiz", id: "quiz" },
+      e("div", { className: "quiz-q" },
+        READINESS.map((item, qi) => e("fieldset", { className: "q", key: qi },
+          e("legend", null, (qi + 1) + ". " + item.q),
+          e("div", { className: "opts" },
+            item.opts.map((o, oi) => e("button", {
+              type: "button", key: oi,
+              className: "opt" + (answers[qi] === oi ? " on" : ""),
+              "aria-pressed": answers[qi] === oi,
+              onClick: () => setAnswers(a => a.map((v, i) => i === qi ? oi : v))
+            }, o)))))
+      ),
+      e("aside", { className: "quiz-result", "aria-live": "polite" },
+        result
+          ? e(React.Fragment, null,
+              e("span", { className: "mono" }, "Your result"),
+              e("h3", null, result.level),
+              e("p", null, "Score " + result.total + " of 10. Biggest gap: " + result.svc + "."),
+              e("button", { className: "btn", onClick: () => onPick(result.svc, result.text) }, "Send results to contact"))
+          : e(React.Fragment, null,
+              e("span", { className: "mono" }, "Try the check"),
+              e("h3", null, "Answer 5 questions"),
+              e("p", null, "Get your risk level and the area to fix first. Takes under a minute."),
+              e("span", { className: "note" }, answers.filter(a => a !== null).length + " of 5 answered")))
+    );
+  }
+
+  function App() {
+    const [db, setDb] = useState(null);
+    const [uid, setUid] = useState(null);
+    const [site, setSite] = useState(DEFAULT_SITE);
+    const [draft, setDraft] = useState(null);
+    const [editing, setEditing] = useState(false);
+    const [canEdit, setCanEdit] = useState(false);
+    const [modal, setModal] = useState(false);
+    const [modalService, setModalService] = useState("Hardware consulting");
+    const [modalMessage, setModalMessage] = useState("");
+    const openModal = (svc, msg) => { setModalService(svc || "Hardware consulting"); setModalMessage(msg || ""); setModal(true); };
+    const [saveState, setSaveState] = useState("");
+    const [copied, setCopied] = useState("");
+
+    useEffect(() => {
+      let unsub = null;
+      (async () => {
+        try {
+          const u = window.claude && window.claude.use ? await window.claude.use("user") : null;
+          if (u) { setCanEdit(!!(await u.canEdit())); setUid(await u.id()); }
+          const d = window.claude && window.claude.use ? await window.claude.use("db") : null;
+          setDb(d);
+          if (d) {
+            unsub = d.doc("content/site").onSnapshot(snap => {
+              if (snap.exists && snap.data()) setSite(Object.assign({}, DEFAULT_SITE, snap.data()));
+            }, () => {});
+          }
+        } catch (_) {}
+      })();
+      return () => { if (unsub) unsub(); };
+    }, []);
+
+    function startEdit() { setDraft(JSON.parse(JSON.stringify(site))); setEditing(true); setSaveState(""); }
+    function cancelEdit() { setDraft(null); setEditing(false); setSaveState(""); }
+
+    async function saveEdit() {
+      if (!db || !draft) return;
+      setSaveState("saving");
+      try { await db.doc("content/site").set(draft); setSaveState("saved"); setEditing(false); setDraft(null); }
+      catch (_) { setSaveState("error"); }
+    }
+
+    function copy(text, key) {
+      try { navigator.clipboard.writeText(text).then(() => setCopied(key)).catch(() => setCopied("")); }
+      catch (_) { setCopied(""); }
+      setTimeout(() => setCopied(""), 1500);
+    }
+
+    const cur = editing ? draft : site;
+    const setField = (path, val) => {
+      setDraft(prev => {
+        const next = JSON.parse(JSON.stringify(prev));
+        let o = next;
+        for (let i = 0; i < path.length - 1; i++) o = o[path[i]];
+        o[path[path.length - 1]] = val;
+        return next;
+      });
+    };
+
+    return e("div", { className: "wrap" },
+      e("header", { className: "top" },
+        e("div", { className: "brand" },
+          e("span", { className: "brand-mark", "aria-hidden": "true" },
+            e("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "#0a0f16", strokeWidth: 2.4, strokeLinecap: "round" }, e("path", { d: "M4 12h16M12 4v16" }))),
+          cur.name),
+        e("nav", null,
+          e("a", { href: "#services" }, "Services"),
+          e("a", { href: "#process" }, "Process"),
+          e("a", { href: "#plans" }, "Plans"),
+          e("a", { href: "#faq" }, "FAQ"),
+          e("a", { href: "#about" }, "About"),
+          e("a", { href: "#contact" }, "Contact"))
+      ),
+
+      e("section", { className: "hero" },
+        e("div", null,
+          e("span", { className: "status mono rise" }, e("span", { className: "dot" }), cur.location),
+          e("h1", { className: "rise d2" }, editing ? null : cur.name),
+          editing
+            ? e("input", { className: "edit-field", value: cur.name, onChange: ev => setField(["name"], ev.target.value), "aria-label": "Name" })
+            : null,
+          e("div", { className: "mono rise d2", style: { marginTop: 14 } }, editing
+            ? e("input", { className: "edit-field", value: cur.title, onChange: ev => setField(["title"], ev.target.value), "aria-label": "Title" })
+            : e("span", { className: "accent" }, cur.title)),
+          editing
+            ? e("textarea", { className: "edit-field", style: { marginTop: 14 }, value: cur.tagline, onChange: ev => setField(["tagline"], ev.target.value), "aria-label": "Tagline" })
+            : e("p", { className: "lede rise d3" }, cur.tagline),
+          e("div", { className: "actions rise d3" },
+            e("button", { className: "btn", onClick: () => openModal() }, "Try an IT health check"),
+            e("a", { className: "btn ghost", href: "#services" }, "View services"))
+        ),
+        e("div", { className: "rise d3", style: { display: "grid", gap: 14 } },
+          e(NetworkDiagram, null),
+          e("div", { className: "stats" },
+            e("div", null, e("span", { className: "mono" }, "Coverage"), e("strong", null, "Hardware to security")),
+            e("div", null, e("span", { className: "mono" }, "Approach"), e("strong", null, "One consultant")),
+            e("div", null, e("span", { className: "mono" }, "Contracts"), e("strong", null, "Written scope"))))
+      ),
+
+      e("div", { className: "marquee", "aria-label": "Services" },
+        e("div", { className: "track" },
+          [0, 1].map(dup => e("div", { className: "set", key: dup, "aria-hidden": dup === 1 ? "true" : undefined },
+            (cur.services || []).map((s, i) => e("span", { className: "pill", key: i }, s.title)))))
+      ),
+
+      e("section", { className: "block", id: "problems" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "Sound familiar?"), e("h2", { style: { marginTop: 6 } }, "Problems that cost money"))),
+        e(Rail, { label: "Problems", loop: !editing },
+          [
+            { t: "Work stops when the network drops", b: "Slow Wi-Fi and unplanned outages hit every team at once. The cause is usually design, not bad luck." },
+            { t: "Backups nobody has restored", b: "A backup you have never tested is a guess. Restore drills show the gap before a disaster does." },
+            { t: "One click from a breach", b: "Phishing and reused passwords cause most small-business incidents. Two-step login and staff habits close most of it." }
+          ].map((p, i) => e("article", { className: "pain", key: i },
+            e("h3", null, p.t),
+            e("p", null, p.b),
+            e("a", { className: "pain-link", href: "#readiness" }, "Check my setup →")))
+        )
+      ),
+
+      e("section", { className: "block", id: "services" },
+        e("div", { className: "section-head" },
+          e("div", null, e("div", { className: "mono" }, "Services"), e("h2", { style: { marginTop: 6 } }, "From the rack to the perimeter")),
+          e("p", null, "Pick one area or bring the whole stack. Every engagement starts with a written scope.")),
+        e(Rail, { label: "Services", loop: !editing },
+          cur.services.map((s, i) => e("article", { className: "card", key: i },
+            e("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+              e(Icon, { name: ICON_ORDER[i % ICON_ORDER.length] }),
+              e("span", { className: "mono" }, s.code || "")),
+            editing
+              ? e("input", { className: "edit-field", value: s.title, onChange: ev => setField(["services", i, "title"], ev.target.value), "aria-label": "Service title" })
+              : e("h3", null, s.title),
+            editing
+              ? e("textarea", { className: "edit-field", value: s.body, onChange: ev => setField(["services", i, "body"], ev.target.value), "aria-label": "Service description" })
+              : e("p", null, s.body),
+            e("ul", null, s.points.map((p, j) => e("li", { key: j }, p)))
+          ))
+        )
+      ),
+
+      e("section", { className: "block", id: "about" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "About"), e("h2", { style: { marginTop: 6 } }, "One point of contact"))),
+        e("div", { className: "about" },
+          e("div", null,
+            editing
+              ? e("textarea", { className: "edit-field", value: cur.about, onChange: ev => setField(["about"], ev.target.value), "aria-label": "About" })
+              : e("p", { className: "lead" }, cur.about)),
+          e("div", { className: "facts" },
+            cur.facts.map((f, i) => e("div", { className: "fact", key: i }, e("span", { className: "mono" }, f.k), e("strong", null, f.v)))))
+      ),
+
+      e("section", { className: "block", id: "readiness" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "Readiness check"), e("h2", { style: { marginTop: 6 } }, "How exposed is your business?")),
+          e("p", null, "Five quick questions. You get a risk level and the first area to fix.")),
+        e(Readiness, { onPick: (svc, msg) => openModal(svc, msg) })
+      ),
+
+      e("section", { className: "block", id: "process" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "How it works"), e("h2", { style: { marginTop: 6 } }, "Four steps, no surprises"))),
+        e(Rail, { label: "Process steps", loop: !editing },
+          (cur.process || []).map((s, i) => e("li", { className: "step", key: i },
+            e("span", { className: "mono" }, "0" + (i + 1)),
+            editing
+              ? e("input", { className: "edit-field", value: s.t, onChange: ev => setField(["process", i, "t"], ev.target.value), "aria-label": "Step title" })
+              : e("h3", null, s.t),
+            editing
+              ? e("textarea", { className: "edit-field", value: s.b, onChange: ev => setField(["process", i, "b"], ev.target.value), "aria-label": "Step text" })
+              : e("p", null, s.b))))
+      ),
+
+      e("section", { className: "block", id: "plans" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "Support plans"), e("h2", { style: { marginTop: 6 } }, "Ongoing support, three levels")),
+          e("p", null, "Pick the level that matches how critical your systems are.")),
+        e(Rail, { label: "Support plans", loop: !editing },
+          (cur.plans || []).map((p, i) => e("article", { className: "plan" + (i === 1 ? " featured" : ""), key: i },
+            editing
+              ? e("input", { className: "edit-field", value: p.t, onChange: ev => setField(["plans", i, "t"], ev.target.value), "aria-label": "Plan name" })
+              : e("h3", null, p.t),
+            editing
+              ? e("textarea", { className: "edit-field", value: p.b, onChange: ev => setField(["plans", i, "b"], ev.target.value), "aria-label": "Plan details" })
+              : e("p", null, p.b),
+            editing
+              ? e("input", { className: "edit-field", value: p.p, onChange: ev => setField(["plans", i, "p"], ev.target.value), "aria-label": "Plan price note" })
+              : e("span", { className: "mono accent" }, p.p),
+            e("button", { className: "btn ghost", onClick: () => setModal(true) }, "Ask for a quote")))
+        )
+      ),
+
+      e("section", { className: "block", id: "faq" },
+        e("div", { className: "section-head" }, e("div", null, e("div", { className: "mono" }, "FAQ"), e("h2", { style: { marginTop: 6 } }, "Common questions"))),
+        e("div", { className: "faq" },
+          (cur.faq || []).map((f, i) => e("details", { className: "qa", key: i, open: i === 0 },
+            e("summary", null,
+              editing
+                ? e("input", { className: "edit-field", value: f.q, onChange: ev => setField(["faq", i, "q"], ev.target.value), "aria-label": "Question" })
+                : f.q),
+            editing
+              ? e("textarea", { className: "edit-field", value: f.a, onChange: ev => setField(["faq", i, "a"], ev.target.value), "aria-label": "Answer" })
+              : e("p", null, f.a))))
+      ),
+
+      e("section", { className: "block", id: "contact" },
+        e("div", { className: "contact-band" },
+          e("div", null,
+            e("div", { className: "mono" }, "Contact"),
+            e("h3", { style: { marginTop: 8 } }, "Tell me what is failing or what you are planning."),
+            e("div", { style: { marginTop: 18 } },
+              e("div", { className: "contact-row" },
+                e("span", { className: "mono" }, "Phone"),
+                e("span", { className: "val" }, PHONE),
+                e("button", { className: "copy", onClick: () => copy(PHONE, "phone") }, copied === "phone" ? "Copied" : "Copy")),
+              e("div", { className: "contact-row" },
+                e("span", { className: "mono" }, "Email"),
+                e("span", { className: "val" }, EMAIL),
+                e("button", { className: "copy", onClick: () => copy(EMAIL, "email") }, copied === "email" ? "Copied" : "Copy")))),
+          e("button", { className: "btn", onClick: () => setModal(true) }, "Open contact form")
+        )
+      ),
+
+      e("div", { className: "sticky-cta" },
+        e("span", { className: "note" }, "Try an IT health check"),
+        e("button", { className: "btn", onClick: () => openModal() }, "Book now")),
+
+      canEdit && db ? e("div", { className: "edit-bar" },
+        !editing && e("button", { className: "btn secondary", onClick: startEdit }, "Edit site"),
+        editing && e("button", { className: "btn", onClick: saveEdit, disabled: saveState === "saving" }, saveState === "saving" ? "Saving..." : "Save changes"),
+        editing && e("button", { className: "btn secondary", onClick: cancelEdit }, "Cancel"),
+        saveState === "saved" && e("span", { className: "ok" }, "Saved"),
+        saveState === "error" && e("span", { className: "err" }, "Could not save. Try again.")
+      ) : null,
+
+      e("footer", null,
+        e("span", null, "© " + new Date().getFullYear() + " " + DEFAULT_SITE.name),
+        e("span", null, DEFAULT_SITE.title)),
+
+      modal ? e(ContactModal, { onClose: () => setModal(false), db: db, uid: uid, initialService: modalService, initialMessage: modalMessage }) : null
+    );
+  }
+
+  function ContactModal({ onClose, db, uid, initialService, initialMessage }) {
+    const [form, setForm] = useState({ name: "", email: "", phone: "", service: initialService || "Hardware consulting", message: initialMessage || "" });
+    const [status, setStatus] = useState("");
+    const [err, setErr] = useState("");
+    const firstRef = useRef(null);
+
+    useEffect(() => {
+      if (firstRef.current) firstRef.current.focus();
+      function onKey(ev) { if (ev.key === "Escape") onClose(); }
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, []);
+
+    const set = k => ev => setForm(f => Object.assign({}, f, { [k]: ev.target.value }));
+
+    async function submit(ev) {
+      ev.preventDefault();
+      setErr("");
+      if (!form.name.trim() || !form.message.trim()) { setErr("Name and message are required."); return; }
+      if (!form.email.trim() && !form.phone.trim()) { setErr("Add an email or phone number so I can reply."); return; }
+      setStatus("sending");
+      try {
+        if (db && uid) {
+          await db.collection("inquiries/" + uid + "/messages").add(Object.assign({}, form, { created: new Date().toISOString() }));
+          setStatus("sent");
+        } else {
+          setStatus("");
+          setErr("Form is unavailable here. Please use the phone or email above.");
+        }
+      } catch (_) {
+        setStatus("");
+        setErr("Could not send. Please use the phone or email above.");
+      }
+    }
+
+    return e("div", { className: "scrim", onClick: ev => { if (ev.target === ev.currentTarget) onClose(); }, role: "dialog", "aria-modal": "true", "aria-label": "Contact form" },
+      e("form", { className: "modal", onSubmit: submit },
+        e("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+          e("h3", null, "Request a consultation"),
+          e("button", { type: "button", className: "copy", onClick: onClose, "aria-label": "Close" }, "Close")),
+        status === "sent"
+          ? e("p", { className: "ok" }, "Thanks. Your request is in. I will reply soon.")
+          : e(React.Fragment, null,
+              e("label", null, "Name *", e("input", { ref: firstRef, value: form.name, onChange: set("name"), required: true })),
+              e("label", null, "Email", e("input", { type: "email", value: form.email, onChange: set("email") })),
+              e("label", null, "Phone", e("input", { type: "tel", value: form.phone, onChange: set("phone") })),
+              e("label", null, "Service",
+                e("select", { value: form.service, onChange: set("service") },
+                  ["Hardware consulting", "Networking", "Cloud & infrastructure", "AMC & support", "Data recovery & backup", "CCTV & physical security", "Cyber security", "Other"].map(s => e("option", { key: s, value: s }, s)))),
+              e("label", null, "Message *", e("textarea", { value: form.message, onChange: set("message"), required: true })),
+              err ? e("p", { className: "err" }, err) : null,
+              e("div", { className: "row" },
+                e("button", { type: "button", className: "btn secondary", onClick: onClose }, "Cancel"),
+                e("button", { type: "submit", className: "btn", disabled: status === "sending" }, status === "sending" ? "Sending..." : "Send request"))),
+        status === "sent" ? e("div", { className: "row" }, e("button", { type: "button", className: "btn", onClick: onClose }, "Done")) : null
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+})();
+</script>
